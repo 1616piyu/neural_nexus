@@ -150,16 +150,24 @@ def clean_text(text):
 
     return text.strip()
 
-
 def chunk_text(text, chunk_size=1000, overlap=150):
     """Split text into overlapping chunks without dropping characters."""
     if not isinstance(text, str):
         raise ValueError("Text must be a string.")
 
-    if not isinstance(chunk_size, int) or chunk_size <= 0:
+    # bool is a subclass of int in Python, so reject it explicitly.
+    if (
+        isinstance(chunk_size, bool)
+        or not isinstance(chunk_size, int)
+        or chunk_size <= 0
+    ):
         raise ValueError("chunk_size must be a positive integer.")
 
-    if not isinstance(overlap, int) or overlap < 0:
+    if (
+        isinstance(overlap, bool)
+        or not isinstance(overlap, int)
+        or overlap < 0
+    ):
         raise ValueError("overlap must be a non-negative integer.")
 
     if overlap >= chunk_size:

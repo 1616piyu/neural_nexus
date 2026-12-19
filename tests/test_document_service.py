@@ -91,6 +91,18 @@ def test_chunk_invalid_parameters():
         chunk_text("hello", chunk_size=10, overlap=10)
 
 
+@pytest.mark.parametrize("chunk_size", [True, False])
+def test_chunk_rejects_boolean_chunk_size(chunk_size):
+    with pytest.raises(ValueError, match="chunk_size"):
+        chunk_text("hello", chunk_size=chunk_size)
+
+
+@pytest.mark.parametrize("overlap", [True, False])
+def test_chunk_rejects_boolean_overlap(overlap):
+    with pytest.raises(ValueError, match="overlap"):
+        chunk_text("hello", chunk_size=10, overlap=overlap)
+
+
 def test_extract_pdf_text(tmp_path):
     pdf_path = tmp_path / "sample.pdf"
 
